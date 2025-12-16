@@ -1,20 +1,30 @@
-use aoc_base::{run_aoc, AocDay, anyhow};
+use aoc_base::{Answers, AocDay, AocInput, AocRunner, anyhow::{self, Context}};
 
-pub struct Day1;
+struct Day01 {
+    dial_position: usize,
+}
 
-impl AocDay for Day1 {
-    fn day_number() -> usize {
-        1
-    }
-
-    fn run(&mut self) -> anyhow::Result<()> {
-        if 1 == 1 {
-            anyhow::bail!("Sad");
+impl Default for Day01 {
+    fn default() -> Self {
+        Self {
+            dial_position: 50,
         }
-        Ok(())
+    }
+}
+
+impl AocDay for Day01 {
+    fn day_number() -> usize { 1 }
+
+    fn solve(&mut self, input: &AocInput) -> anyhow::Result<Answers> {
+        for input in input.lines() {
+            println!("Got {}", input);
+        }
+
+        Ok(Answers::new(1, 2))
     }
 }
 
 fn main() {
-    run_aoc(Day1);
+    AocRunner::default()
+        .run(Day01::default());
 }
