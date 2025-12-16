@@ -174,6 +174,8 @@ impl AocRunner {
             DatasetKind::Example => "example",
             DatasetKind::Real => "real",
         };
+        let skip_part1 = input.expected.part1.is_none().then(|| "[Not Checked]".dimmed()).unwrap_or_default();
+        let skip_part2 = input.expected.part2.is_none().then(|| "[Not Checked]".dimmed()).unwrap_or_default();
 
         println!(
             "{} {}",
@@ -181,8 +183,8 @@ impl AocRunner {
             label.cyan().bold()
         );
 
-        println!("  {} {}", "Part 1:".dimmed(), ans.part1.bold());
-        println!("  {} {}", "Part 2:".dimmed(), ans.part2.bold());
+        println!("  {} {} {}", "Part 1:".dimmed(), ans.part1.bold(), skip_part1);
+        println!("  {} {} {}", "Part 2:".dimmed(), ans.part2.bold(), skip_part2);
     }
 
     fn print_failure(&self, header: &str, err: &anyhow::Error) {
