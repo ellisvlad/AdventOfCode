@@ -24,13 +24,29 @@ impl AocDay for Day04 {
     fn reset(&mut self) { *self = Self::default() }
 
     fn solve(&mut self, input: &AocInput) -> anyhow::Result<Answers> {
-        let warehouse = WarehouseMap::try_from(input.input.as_str())?;
-        for pos in warehouse.iter() {
-            if pos.get() == WarehouseSpace::Occupied && pos.count_surrounding_occupied() < 4 {
-                self.accessible_rolls += 1;
+        let mut warehouse = WarehouseMap::try_from(input.input.as_str())?;
+        let mut next_warehouse = WarehouseMap::new(warehouse.get_width(), warehouse.get_height());
+        let mut first_count = None;
+        let mut last_count = 1;
+        while self.accessible_rolls != last_count {
+            last_count = self.accessible_rolls;
+            for pos in warehouse.iter() {
+                if pos.get() == WarehouseSpace::Occupied {
+                    if pos.count_surrounding_occupied() < 4 {
+                        self.accessible_rolls += 1;
+                        next_warehouse.set(pos.x, pos.y, WarehouseSpace::Empty);
+                    } else {
+                        next_warehouse.set(pos.x, pos.y, WarehouseSpace::Occupied);
+                    }
+                }
             }
+            if first_count == None {
+                first_count = Some(self.accessible_rolls);
+            }
+            warehouse = next_warehouse.clone();
+            // println!("New warehouse:\n{}", warehouse);
         }
-        Ok((self.accessible_rolls, 0).into())
+        Ok((first_count.unwrap_or_default(), self.accessible_rolls).into())
     }
 }
 

@@ -20,6 +20,7 @@ impl TryFrom<char> for WarehouseSpace {
     }
 }
 
+#[derive(Clone)]
 pub struct WarehouseMap {
     rows: Vec<Vec<WarehouseSpace>>,
 }
@@ -124,6 +125,20 @@ impl WarehouseWalker<'_> {
 }
 
 impl WarehouseMap {
+    pub fn new(width: usize, height: usize) -> Self {
+        let mut rows = Vec::with_capacity(height);
+        for _ in 0..height {
+            let mut row = Vec::with_capacity(width);
+            for _ in 0..width {
+                row.push(WarehouseSpace::Empty);
+            }
+            rows.push(row);
+        }
+        Self {
+            rows,
+        }
+    }
+
     pub fn get(&self, x: usize, y: usize) -> WarehouseSpace {
         let Some(row) = self.rows.get(y) else {
             return WarehouseSpace::Empty;
@@ -131,8 +146,28 @@ impl WarehouseMap {
         row.get(x).cloned().unwrap_or(WarehouseSpace::Empty)
     }
 
+    pub fn get_width(&self) -> usize {
+        self.rows.first()
+            .map(|v| v.len())
+            .unwrap_or_default()
+    }
+
+    pub fn get_height(&self) -> usize {
+        self.rows.len()
+    }
+
     pub fn iter(&self) -> WarehouseWalker<'_> {
         WarehouseWalker::from(self)
+    }
+
+    pub fn set(&mut self, x: usize, y: usize, space: WarehouseSpace) {
+        let Some(row) = self.rows.get_mut(y) else {
+            return;
+        };
+        let Some(cell) = row.get_mut(x) else {
+            return;
+        };
+        *cell = space;
     }
 }
 
