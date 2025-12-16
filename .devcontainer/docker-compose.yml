@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  app:
+    container_name: aoc-devcontainer
+    build:
+      context: .
+      dockerfile: Dockerfile.debian
+    volumes:
+      - /Users/ellisvlad/workspaces/aoc:/workspace:cached
+    command: /bin/sh -c "while sleep 1000; do :; done"
+
+networks:
+  default:
+    name: ev-devcontainer-aoc
+    driver: bridge
+    ipam:
+      driver: default
+      # config:
+      #   - subnet: 172.101.0.0/16
+    driver_opts:
+      com.docker.network.bridge.name: ev-dev-aoc

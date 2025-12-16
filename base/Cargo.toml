@@ -1,0 +1,9 @@
+[package]
+name = "aoc_base"
+version = "0.1.0"
+edition = "2024"
+author = "Vlad Ellis <me@ellisvlad.com>"
+
+[dependencies]
+anyhow = "1.0.100"
+colored = "3.0.0"

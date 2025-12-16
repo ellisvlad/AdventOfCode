@@ -1,0 +1,21 @@
+{
+  "extensions": {
+    "recommendations": [
+      "rust-lang.rust-analyzer"
+    ]
+  },
+  "folders": [
+    {
+      "name": "📂 /workspace",
+      "path": "/workspace"
+    },
+    {
+      "name": "📦 base",
+      "path": "/workspace/base"
+    },
+    {
+      "name": "📦 day1",
+      "path": "/workspace/2025/day1"
+    }
+  ]
+}

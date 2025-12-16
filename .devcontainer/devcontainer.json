@@ -1,0 +1,12 @@
+{
+    "name": "aoc",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "vscode",
+        "customizations": {
+            "vscode": {
+                "extensions": ["rust-lang.rust-analyzer"]
+            }
+        }
+}

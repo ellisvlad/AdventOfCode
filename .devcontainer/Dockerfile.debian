@@ -1,0 +1,43 @@
+FROM debian:stable-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt update \
+ && apt-get install -y \
+      g++ git pkg-config locales nano \
+      wget gpg curl tar bash sudo openssl \
+      libssl-dev openssh-client inotify-tools \
+      lld pv musl-tools xz-utils \
+ && rm -rf /var/lib/apt/lists/*
+
+SHELL ["/bin/bash", "-c"]
+
+# Set up 'vscode' user
+RUN addgroup --system vscode --gid 1000 \
+ && adduser --ingroup vscode --uid 1000 --gecos "VSCode Dev Account" --shell /bin/bash --disabled-login vscode \
+ && echo "vscode ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+RUN addgroup --system docker --gid 999 \
+ && usermod -a -G 999 vscode
+USER vscode
+
+# Set up git
+RUN git config --global user.email "me@ellisvlad.com" \
+ && git config --global user.name "Vlad Ellis" \
+ && git config --global commit.gpgsign false \
+ && git config --global init.defaultBranch main
+
+# Write .bashrc
+RUN printf "export LC_ALL=C\n\
+export GIT_EDITOR='code --wait'\n\
+export HISTFILE='/workspace/.devcontainer/dev_bash_history.histfile'\n\
+\n\
+ev dev motd\n" >> ~/.bashrc
+
+# Install rust nightly
+RUN curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain nightly \
+ && source "$HOME/.cargo/env" \
+ && rustup component add rust-std-x86_64-unknown-linux-musl
+
+# Install conr-cli
+RUN sudo wget https://ellisvlad.com/conr-cli -O /usr/bin/conr \
+ && sudo chmod +x /usr/bin/conr \
+ && sudo ln -s /usr/bin/conr /usr/bin/ev

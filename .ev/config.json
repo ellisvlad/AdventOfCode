@@ -1,0 +1,13 @@
+{
+  "name": "aoc",
+  "projects": [
+    {
+      "name": "base",
+      "path": "base"
+    },
+    {
+      "name": "day1",
+      "path": "2025/day1"
+    }
+  ]
+}
