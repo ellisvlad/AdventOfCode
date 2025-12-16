@@ -25,6 +25,15 @@ impl Answers {
     }
 }
 
+impl<S1: ToString, S2: ToString> From<(S1, S2)> for Answers {
+    fn from((s1, s2): (S1, S2)) -> Self {
+        Self {
+            part1: s1.to_string(),
+            part2: s2.to_string(),
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct ExpectedAnswers {
     pub part1: Option<String>,
