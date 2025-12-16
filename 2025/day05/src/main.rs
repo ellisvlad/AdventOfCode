@@ -41,8 +41,30 @@ impl AocDay for Day05 {
             }
         }
 
-        Ok((self.total_fresh, 0).into())
+        Ok((self.total_fresh, count_covered_ranges(ranges)).into())
     }
+}
+
+fn count_covered_ranges(mut ranges: Vec<(usize, usize)>) -> usize {
+    if ranges.is_empty() { return 0; }
+
+    ranges.sort_by_key(|&(s, _)| s);
+
+    let mut total = 0usize;
+    let mut cur_s = ranges[0].0;
+    let mut cur_e = ranges[0].1;
+
+    for (s, e) in ranges.into_iter().skip(1) {
+        if s <= cur_e.saturating_add(1) {
+            // overlap OR adjacent == merge
+            cur_e = cur_e.max(e);
+        } else {
+            total += cur_e - cur_s + 1;
+            cur_s = s;
+            cur_e = e;
+        }
+    }
+    total + (cur_e - cur_s + 1)
 }
 
 fn main() {
