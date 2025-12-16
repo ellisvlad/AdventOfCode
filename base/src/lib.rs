@@ -52,6 +52,7 @@ impl AocInput {
 
 pub trait AocDay {
     fn day_number() -> usize;
+    fn reset(&mut self);
     fn solve(&mut self, input: &AocInput) -> anyhow::Result<Answers>;
 }
 
@@ -96,6 +97,8 @@ impl AocRunner {
                 return;
             }
         }
+
+        day.reset();
 
         // Solve user's input (print answers):
         match self.load_real() {
